@@ -9,6 +9,7 @@
 *%
 *%   Changes to the original file by Volker Behr, Martin-Eric Racine,
 *%   Nickolay Kondrashov, Louis Lagendijk and other contributors:
+*%   CUPS-Guacamole adaptation by pingou2712 - 2026-12-22
 *%   updated default values        - 2026-05-08
 *%   added option setting from PPD - 2011-08-05
 *%   added IEEE-1284 device id     - 2008-03-24
@@ -27,13 +28,13 @@
 *FileVersion:	"1.1"
 *LanguageVersion: English
 *LanguageEncoding: ISOLatin1
-*PCFileName:	"CUPS-PDF.PPD"
+*PCFileName:	"CUPSGUAC.PPD"
 *Manufacturer:	"Generic"
 *Product:	"(CUPS v1.1)"
-*ModelName:     "Generic CUPS-PDF Printer"
-*ShortNickName: "Generic CUPS-PDF Printer"
-*NickName:      "Generic CUPS-PDF Printer (w/ options)"
-*1284DeviceID:  "MFG:Generic;MDL:CUPS-PDF Printer;DES:Generic CUPS-PDF Printer;CLS:PRINTER;CMD:POSTSCRIPT;"
+*ModelName:     "Generic CUPS-Guacamole Printer"
+*ShortNickName: "Generic CUPS-Guacamole Printer"
+*NickName:      "Generic CUPS-Guacamole Printer (w/ options)"
+*1284DeviceID:  "MFG:Generic;MDL:CUPS-Guacamole Printer;DES:Generic CUPS-Guacamole Printer;CLS:PRINTER;CMD:POSTSCRIPT;"
 *% cupsFilter:    "application/vnd.cups-postscript 0 pstitleiconv"
 *PSVersion:	"(2017.000) 0"
 *LanguageLevel:	"2"
@@ -360,14 +361,14 @@
 *OrderDependency: 100 AnySetup *Truncate
 *OPOptionHints Truncate: "dropdown"
 *DefaultTruncate: 64
-*Truncate 8/8 Characters: aap
-*Truncate 16/16 Characters: noot
-*Truncate 32/32 Characters: mies
-*Truncate 64/64 Characters: wim
+*Truncate 8/8 Characters: ""
+*Truncate 16/16 Characters: ""
+*Truncate 32/32 Characters: ""
+*Truncate 64/64 Characters: ""
 *CloseUI: *Truncate
 
 *OpenUI *Label/Label outputfiles:PickOne
-*OrdeDependency: 100 AnySetup *Label
+*OrderDependency: 100 AnySetup *Label
 *DefaultLabel: 0
 *Label 0/Label only untitled documents with job-id: ""
 *Label 1/Prefix all documents with job-id: ""
@@ -375,10 +376,10 @@
 *CloseUI: *Label
 
 *OpenUI *TitlePref/Prefer title from:PickOne
-*OrdeDependency: 100 AnySetup *TitlePref
-*DefaultTitlePref: 0
+*OrderDependency: 100 AnySetup *TitlePref
+*DefaultTitlePref: 1
 *TitlePref 0/Title in postscript document: ""
-*TitlePref 1/Title passed via command-line1: ""
+*TitlePref 1/Title supplied by CUPS: ""
 *CloseUI: *TitlePref
 
 *OpenUI *LogType/Log level: PickOne
@@ -386,7 +387,7 @@
 *LogType 1/Only errors: ""
 *LogType 3/Error and status messages: ""
 *LogType 7/Debug, error and status messages: ""
-*CloseUI: *Logtype
+*CloseUI: *LogType
 
 *CloseGroup: General
 
