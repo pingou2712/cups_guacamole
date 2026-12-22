@@ -7,8 +7,9 @@
 *%
 *%   Michael Goffioul <goffioul@emic.ucl.ac.be>
 *%
-*%   Changes to the original file by Volker Behr, Martin-Eric Racine, 
+*%   Changes to the original file by Volker Behr, Martin-Eric Racine,
 *%   Nickolay Kondrashov, Louis Lagendijk and other contributors:
+*%   updated default values        - 2026-05-08
 *%   added option setting from PPD - 2011-08-05
 *%   added IEEE-1284 device id     - 2008-03-24
 *%   added custom page size        - 2006-05-18
@@ -346,12 +347,13 @@
 *OpenUI *PDFVer/PDF version: PickOne
 *OrderDependency: 100 AnySetup *PDFVer
 *OPOptionHints PDFVer: "dropdown"
-*DefaultPDFVer: 1.2
+*DefaultPDFVer: 1.4
 *PDFVer 1.1/1.1: ""
 *PDFVer 1.2/1.2: ""
 *PDFVer 1.3/1.3: ""
 *PDFVer 1.4/1.4: ""
 *PDFVer 1.5/1.5: ""
+*PDFVer 1.6/1.6: ""
 *CloseUI: *PDFVer
 
 *OpenUI *Truncate/Truncate output filename to: PickOne
@@ -366,7 +368,7 @@
 
 *OpenUI *Label/Label outputfiles:PickOne
 *OrdeDependency: 100 AnySetup *Label
-*DefaultLabel: 2
+*DefaultLabel: 0
 *Label 0/Label only untitled documents with job-id: ""
 *Label 1/Prefix all documents with job-id: ""
 *Label 2/Suffix all documents with job-id: ""
@@ -380,7 +382,7 @@
 *CloseUI: *TitlePref
 
 *OpenUI *LogType/Log level: PickOne
-*DefaultLogType: 7
+*DefaultLogType: 3
 *LogType 1/Only errors: ""
 *LogType 3/Error and status messages: ""
 *LogType 7/Debug, error and status messages: ""

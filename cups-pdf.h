@@ -1,20 +1,21 @@
-/* cups-pdf.h -- CUPS Backend Header File (version 3.0.1, 2017-02-24)
+/* cups-pdf.h -- CUPS Backend Header File (version 3.1.0, 2026-12-13)
    16.05.2003, Volker C. Behr
-   volker@cups-pdf.de
-   http://www.cups-pdf.de
 
+   Copyright (C) 2003-2026 Volker C. Behr <volker@cups-pdf.de>
+   SPDX-License-Identifier: GPL-2.0-or-later
+   https://www.cups-pdf.de
 
-   This code may be freely distributed as long as this header 
-   is preserved. Changes to the code should be clearly indicated.   
+   This code may be freely distributed as long as this header
+   is preserved. Changes to the code should be clearly indicated.
 
    This code is distributed under the GPL.
    (http://www.gnu.org/copyleft/gpl.html)
 
-   For more detailed licensing information see cups-pdf.c in the 
+   For more detailed licensing information see cups-pdf.c in the
    corresponding version number.			             */
 
 
-/* User-customizable settings - if unsure leave the default values 
+/* User-customizable settings - if unsure leave the default values
 /  they are reasonable for most systems.			     */
 
 /* location of the configuration file */
@@ -23,10 +24,10 @@
 
 /* --- DO NOT EDIT BELOW THIS LINE --- */
 
-/* The following settings are for internal purposes only - all relevant 
+/* The following settings are for internal purposes only - all relevant
 /  options listed below can be set via cups-pdf.conf at runtime		*/
 
-#define CPVERSION "v3.0.1"
+#define CPVERSION "v3.1.0"
 
 #define CPERROR         1
 #define CPSTATUS        2
@@ -58,12 +59,12 @@ struct {
   { "AnonDirName", SEC_CONF|SEC_PPD, { "/var/spool/cups-pdf/ANONYMOUS" } },
   { "AnonUser", SEC_CONF|SEC_PPD, { "nobody" } },
   { "GhostScript", SEC_CONF|SEC_PPD, { "/usr/bin/gs" } },
-  { "GSCall", SEC_CONF|SEC_PPD, { "%s -q -dCompatibilityLevel=%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile=\"%s\" -dAutoRotatePages=/PageByPage -dAutoFilterColorImages=false -dColorImageFilter=/FlateEncode -dPDFSETTINGS=/prepress -c -f %s" } },
+  { "GSCall", SEC_CONF|SEC_PPD, { "%s -q -dCompatibilityLevel=%s -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -sOutputFile=\"%s\" -dAutoRotatePages=/PageByPage -dAutoFilterColorImages=false -dColorImageFilter=/FlateEncode -dPDFSETTINGS=/prepress %s" } },
   { "Grp", SEC_CONF|SEC_PPD, { "lp" } },
   { "GSTmp", SEC_CONF|SEC_PPD, { "TMPDIR=/var/tmp" } },
   { "Log", SEC_CONF|SEC_PPD, { "/var/log/cups" } },
   { "PDFVer", SEC_CONF|SEC_PPD|SEC_LPOPT, { "1.4" } },
-  { "PostProcessing", SEC_CONF|SEC_PPD|SEC_LPOPT, { "" } },
+  { "PostProcessing", SEC_CONF|SEC_PPD, { "" } },
   { "Out", SEC_CONF|SEC_PPD, { "/var/spool/cups-pdf/${USER}" } },
   { "Spool", SEC_CONF|SEC_PPD, { "/var/spool/cups-pdf/SPOOL" } },
   { "UserPrefix", SEC_CONF|SEC_PPD, { "" } },
