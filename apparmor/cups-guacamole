@@ -1,0 +1,43 @@
+# Include this file inside Debian's /usr/sbin/cupsd profile.
+# The exact path overrides the generic third_party rule for this backend.
+  /usr/lib/cups/backend/cups-guacamole Cx -> cups_guacamole,
+  signal peer=/usr/sbin/cupsd//cups_guacamole,
+  unix peer=(label=/usr/sbin/cupsd//cups_guacamole),
+
+  profile cups_guacamole {
+    #include <abstractions/base>
+
+    # CUPS starts the backend as root. It drops groups, GID and UID before
+    # looking up the redirected drive or processing the PostScript stream.
+    capability setgid,
+    capability setuid,
+    signal (receive) peer=/usr/sbin/cupsd,
+    unix peer=(label=/usr/sbin/cupsd),
+    deny network inet,
+    deny network inet6,
+
+    /etc/{nsswitch.conf,passwd,group} r,
+    /usr/lib/cups/backend/cups-guacamole mr,
+    /etc/cups/cups-guacamole.conf r,
+    /etc/cups/ppd/DownloadAsPdf.ppd r,
+    /var/spool/cups/d[0-9]* r,
+
+    # Verify the XRDP mount. Limit output to the job owner's PDF files.
+    @{PROC}/@{pid}/mountinfo r,
+    owner @{HOME}/thinclient_drives/ r,
+    owner @{HOME}/thinclient_drives/GUACFS/Download/*.pdf w,
+
+    # Private input spool (tmpfile) and Ghostscript scratch files.
+    /tmp/ rw,
+    owner "/tmp/#[0-9]*" rw,
+    owner /tmp/{tmpf,gs_}?????? rw,
+
+    # Ghostscript inherits the same restrictions. No shell is used.
+    /usr/bin/gs ixr,
+    /etc/{papersize,paperspecs} r,
+    /etc/fonts/** r,
+    /usr/lib/ghostscript/** mr,
+    /usr/share/{ghostscript,fonts,fontconfig,color/icc}/** r,
+    /var/cache/fontconfig/** r,
+    /var/lib/ghostscript/fonts/{cidfmap,Fontmap} r,
+  }

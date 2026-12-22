@@ -142,6 +142,46 @@ paste it into a text editor. You should get `Hello from Guacamole!`.
 CUPS reports success once the backend writes to the drive. Check the browser
 for delivery, especially after a disconnect that may have left a partial PDF.
 
+## Optional AppArmor profile for Debian 13
+
+With Debian's default CUPS profile, this backend runs under the generic
+`third_party` rules. The [dedicated profile](apparmor/cups-guacamole)
+confines the backend and its Ghostscript process. It allows PDF output
+in the job owner's redirected `GUACFS/Download` folder, permits temporary
+work files and denies IPv4 and IPv6 sockets. The other CUPS filters and
+printers keep their existing rules.
+
+Use this on the Linux desktop with AppArmor enabled and the Debian
+`/usr/sbin/cupsd` profile in enforce mode. The rules assume a local account,
+a queue named `DownloadAsPdf` and the default `thinclient_drives` mount.
+If you changed the queue name or mount, adjust the PPD or output path in
+the profile first. Save any local edits before replacing a previous version.
+
+Run the following from the repository root. Debian includes the local
+settings inside the CUPS profile. Keep the packaged profile intact.
+
+```sh
+sudo sh -eu <<'EOF'
+localdir=/etc/apparmor.d/local
+parent=/etc/apparmor.d/usr.sbin.cupsd
+line='#include <local/cups-guacamole>'
+grep -Fq '<local/usr.sbin.cupsd>' "$parent"
+install -o root -g root -m 0644 apparmor/cups-guacamole "$localdir/cups-guacamole"
+if ! grep -Fxq "$line" "$localdir/usr.sbin.cupsd"; then
+    printf '\n%s\n' "$line" >> "$localdir/usr.sbin.cupsd"
+fi
+apparmor_parser -Q -K "$parent"
+apparmor_parser -r -T -W "$parent"
+grep -Fx '/usr/sbin/cupsd//cups_guacamole (enforce)' /sys/kernel/security/apparmor/profiles
+EOF
+```
+
+Repeat the [browser test](#3-check-the-browser-download). If an operation
+is denied, check `sudo journalctl -k -g cups_guacamole` for the path and
+requested access. To revert, remove only the added `#include <local/cups-guacamole>`
+line from `/etc/apparmor.d/local/usr.sbin.cupsd` and reload the parent with
+`sudo apparmor_parser -r -T -W /etc/apparmor.d/usr.sbin.cupsd`.
+
 ## Filenames and print options
 
 Untitled jobs get a name such as `job_42-untitled_document.pdf`. To distinguish
